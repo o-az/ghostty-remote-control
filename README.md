@@ -1,13 +1,19 @@
 # Ghostty Kitty-Compatible Remote Control
 
-This project is intentionally kitty-inspired: it tries to make Ghostty usable in a `kitty @`-style workflow even though Ghostty does not yet expose kitty's native remote-control protocol.
+kitty-inspired Ghostty remote control support. Use a `kitty @`-style workflow even though Ghostty does not yet expose kitty's native remote-control protocol.
+
+## Install Skill
+
+```sh
+npx skills@latest add o-az/ghostty-remote-control --skill ghostty-remote-control
+```
 
 The committed implementation lives entirely inside the skill bundle:
 
-- [skills/ghostty-remote-control/scripts/ghostty-kitty](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-kitty): the kitty-style wrapper
-- [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-remote.applescript): the lower-level AppleScript transport
+- [skills/ghostty-remote-control/scripts/ghostty-kitty](skills/ghostty-remote-control/scripts/ghostty-kitty): the kitty-style wrapper
+- [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](skills/ghostty-remote-control/scripts/ghostty-remote.applescript): the lower-level AppleScript transport
 
-The bundle is portable within the repo: [skills/ghostty-remote-control/scripts/ghostty-kitty](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-kitty) resolves [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-remote.applescript) relative to its own location, so the repo can be cloned anywhere.
+The bundle is portable within the repo: [skills/ghostty-remote-control/scripts/ghostty-kitty](skills/ghostty-remote-control/scripts/ghostty-kitty) resolves [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](skills/ghostty-remote-control/scripts/ghostty-remote.applescript) relative to its own location, so the repo can be cloned anywhere.
 
 The high-value capabilities are:
 
@@ -36,8 +42,6 @@ Use the skill-bundled wrapper when you want the project to feel closer to `kitty
 ./skills/ghostty-remote-control/scripts/ghostty-kitty @ launch --type tab --keep-focus -- /bin/sh -lc 'printf hello-from-new-tab'
 ./skills/ghostty-remote-control/scripts/ghostty-kitty @ focus-window --match id:6C0DB8FC-EE70-4104-AB63-3A9BA322E4BA
 ```
-
-The repo-root `ghostty-kitty` and `ghostty-kitty-compat.md` files are intentionally not part of the committed surface; the skill bundle is the supported wrapper entrypoint.
 
 ## Lower-Level Usage
 
@@ -103,8 +107,8 @@ That means this project can approximate the most important `kitty @` workflows e
 
 ## Notes
 
-- Prefer [skills/ghostty-remote-control/scripts/ghostty-kitty](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-kitty) for kitty-style usage.
-- Use [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](file:///Users/o/repos/applescripts/skills/ghostty-remote-control/scripts/ghostty-remote.applescript) when you need the lower-level transport.
+- Prefer [skills/ghostty-remote-control/scripts/ghostty-kitty](skills/ghostty-remote-control/scripts/ghostty-kitty) for kitty-style usage.
+- Use [skills/ghostty-remote-control/scripts/ghostty-remote.applescript](skills/ghostty-remote-control/scripts/ghostty-remote.applescript) when you need the lower-level transport.
 - `skills/ghostty-remote-control/scripts/ghostty-kitty @ snapshot` returns JSON with terminal metadata plus captured text.
 - `skills/ghostty-remote-control/scripts/ghostty-kitty @ launch` returns JSON describing the created terminal.
 - `skills/ghostty-remote-control/scripts/ghostty-kitty @ launch --keep-focus` now best-effort reactivates the previously frontmost macOS app after launch.
